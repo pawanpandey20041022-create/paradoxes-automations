@@ -17,7 +17,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -36,6 +36,9 @@ jobs:
 
       - name: Analyze competitor channels
         run: python competitor_tracker.py
+
+      - name: Analyze topic opportunities
+        run: python topic_opportunity_analyzer.py
 
       - name: Build content planning package
         run: python src/planner.py
