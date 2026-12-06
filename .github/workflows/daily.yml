@@ -1,3 +1,4 @@
+
 name: Paradoxes Daily Research
 
 on:
@@ -29,6 +30,9 @@ jobs:
 
       - name: Run research engine
         run: python src/research.py
+
+      - name: Validate and rank topics
+        run: python topic_validator.py
 
       - name: Build content planning package
         run: python src/planner.py
