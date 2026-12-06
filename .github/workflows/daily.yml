@@ -46,6 +46,9 @@ jobs:
       - name: Build Claude content prompt
         run: python claude_prompt_builder.py
 
+      - name: Build combined Claude and NotebookLM package
+        run: python daily_content_package.py
+
       - name: Upload research and content package
         uses: actions/upload-artifact@v4
         with:
