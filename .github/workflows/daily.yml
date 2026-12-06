@@ -1,0 +1,44 @@
+name: Paradoxes Daily Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
+    - cron: "15 10 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paradoxes-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run research engine
+        run: python src/research.py
+
+      - name: Build content planning package
+        run: python src/planner.py
+
+      - name: Upload research and planning reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: paradoxes-research-${{ github.run_id }}
+          path: |
+            research/
+            output/
+          if-no-files-found: error
+          retention-days: 7

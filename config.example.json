@@ -1,0 +1,19 @@
+{
+  "channel_name": "paradoxes",
+  "timezone": "Asia/Kathmandu",
+  "language": "English",
+  "topics": [
+    "psychology",
+    "philosophy",
+    "science",
+    "human behavior",
+    "consciousness",
+    "mysteries",
+    "paradoxes"
+  ],
+  "max_article_age_days": 30,
+  "max_research_results": 40,
+  "long_video_target_minutes": 8,
+  "shorts_target_seconds": 45,
+  "publishing_enabled": false
+}
