@@ -43,10 +43,13 @@ jobs:
       - name: Build content planning package
         run: python src/planner.py
 
-      - name: Upload research and planning reports
+      - name: Build Claude content prompt
+        run: python claude_prompt_builder.py
+
+      - name: Upload research and content package
         uses: actions/upload-artifact@v4
         with:
-          name: paradoxes-research-${{ github.run_id }}
+          name: paradoxes-content-${{ github.run_id }}
           path: |
             research/
             output/
